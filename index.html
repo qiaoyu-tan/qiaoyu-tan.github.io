@@ -19,6 +19,49 @@ MathJax.Hub.Config({
 });
 </script>
 <!-- End MathJax -->
+<style>
+/* ---- homepage components (scoped with the qt- prefix so main.css is untouched) ---- */
+:root{--qt-accent:#57068c;--qt-ink:#24292e;--qt-muted:#586069;--qt-line:#e1e4e8;--qt-soft:#f6f8fa;}
+#layout-content p{text-align:left;}
+#layout-content h2{margin-top:1.4em;}
+.qt-hero{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-bottom:18px;}
+.qt-hero img{width:176px;height:176px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 14px rgba(36,41,46,.18);}
+.qt-hero-text{flex:1;min-width:260px;}
+.qt-hero-text h1{border:0;margin:0;padding:0;font-size:34px;font-weight:600;color:var(--qt-ink);}
+.qt-role{margin:6px 0 0;color:var(--qt-muted);font-size:16px;line-height:1.5;}
+.qt-tagline{margin:12px 0 0;font-size:17px;line-height:1.5;color:var(--qt-ink);}
+.qt-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.qt-links a{display:inline-block;padding:6px 14px;border:1px solid var(--qt-line);border-radius:999px;font-size:14px;color:var(--qt-ink);background:#fff;}
+.qt-links a:hover{border-color:var(--qt-accent);color:var(--qt-accent);}
+.qt-links a.qt-primary{background:var(--qt-accent);border-color:var(--qt-accent);color:#fff;}
+.qt-links a.qt-primary:hover{opacity:.88;color:#fff;}
+.qt-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:16px 0 4px;}
+.qt-card{border:1px solid var(--qt-line);border-top:3px solid var(--qt-accent);border-radius:8px;padding:14px 16px 12px;background:#fff;}
+.qt-card h3{margin:0 0 2px;font-size:17px;font-weight:600;color:var(--qt-ink);}
+.qt-card .qt-stage{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--qt-muted);}
+.qt-card ul{margin:8px 0 0;padding-left:18px;}
+.qt-card li{font-size:15px;line-height:1.55;}
+.qt-card.qt-wide{grid-column:1/-1;border-top-color:var(--qt-muted);}
+.qt-join{border:1px solid var(--qt-line);border-left:4px solid var(--qt-accent);border-radius:8px;background:var(--qt-soft);padding:14px 18px;}
+.qt-join p{margin:0 0 8px;}
+.qt-join p:last-child{margin:0;}
+.qt-pubgroup{margin:18px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--qt-accent);font-weight:600;}
+ul.qt-pubs{list-style:none;margin:0;padding:0;}
+ul.qt-pubs li{display:flex;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--qt-line);font-size:16px;line-height:1.45;}
+ul.qt-pubs li:last-child{border-bottom:0;}
+.qt-venue{flex:0 0 96px;padding:1px 8px;border-radius:4px;background:var(--qt-soft);border:1px solid var(--qt-line);font-size:12.5px;color:var(--qt-muted);text-align:center;white-space:nowrap;}
+ul.qt-news{list-style:none;margin:0;padding:0;}
+ul.qt-news li p{margin:0;padding:6px 0;border-bottom:1px solid var(--qt-line);font-size:15.5px;}
+details.qt-more{margin-top:10px;}
+details.qt-more summary{cursor:pointer;color:#0366d6;font-size:15px;padding:6px 0;}
+@media (max-width:700px){
+  .qt-hero{justify-content:center;text-align:center;}
+  .qt-hero-text{min-width:0;flex-basis:100%;}
+  .qt-links{justify-content:center;}
+    .qt-cards{grid-template-columns:1fr;}
+  .qt-venue{flex-basis:84px;}
+}
+</style>
 </head>
 <body>
 <div id="main-container">
@@ -50,92 +93,121 @@ MathJax.Hub.Config({
 </div> <!-- <div id="layout-menu-container"> -->
 <div id="layout-content-container">
 <div id="layout-content">
-<!--
-<div id="text-img-container"><div id="img-container">
-<img src="./images/banner2.png" alt="profile pic" width="100%" /></div>
-<div id="text-container"></div></div> 
--->
-<div id="text-img-container"><div id="img-container">
-<img src="./images/qiaoyu-tan.jpg" alt="profile pic" width="200px" height="200px" /></div>
-<div id="text-container"><h1>Qiaoyu Tan <br /></h1>
-<h3>Assistant Professor</h3> 
-<h3>Computer Science Department</h3>
-<h3>New York University Shanghai</h3>
-<h3>Shanghai, China</h3>
-<h3>Email: <a href="mailto:qiaoyu.tan@nyu.edu">qiaoyu.tan@nyu.edu</a> </h3>
-<h3><a href="https://scholar.google.com/citations?user=V9bOnV4AAAAJ&hl=en" target="_blank" style="text-decoration: underline;">Google Scholar</a> <a href="https://github.com/qiaoyu-tan" target="_blank" style="text-decoration: underline;">GitHub</a> <a href="https://www.linkedin.com/in/qiaoyu-tan-7778a9149" target="_blank" style="text-decoration: underline;">LinkedIn</a></h3>
-<!--<h3 style="color: #800080;">I am recruiting multiple fully funded PhD students for Fall 2026 with expertise in Physical & Multimodal AI, Agentic Systems, and Trustworthy AI. Feel free to email me with your CV and transcript.</h3>
-<p>I lead the <a href="https://qiaoyu-tan.github.io/dirlab/" target=&ldquo;blank&rdquo;>Data Intelligence and Reasoning Lab (DIRLab)</a>, where we explore cutting-edge research at the intersection of machine learning, multimodal intelligence, and structured data.</p> -->
-</div></div>
-
-<h2>🎓 Join the Lab (Open Positions)</h2>
-
-<div style="border-left: 4px solid #800080; padding-left: 15px; margin-bottom: 20px;">
-  <p><strong>PhD Openings (Fall 2027)</strong><br>
-  I am recruiting multiple fully funded PhD students from <a href="https://cs.nyu.edu/home/phd/admission.html" target="_blank">NYU Courant</a> with expertise in Physical & Multimodal AI, Agentic Systems, and Trustworthy AI</b>. 
-  <br>Learn more on the <a href="https://qiaoyu-tan.github.io/openings.html">Openings</a> page.</p>
+<div class="qt-hero">
+  <img src="./images/qiaoyu-tan.jpg" alt="Qiaoyu Tan" />
+  <div class="qt-hero-text">
+    <h1>Qiaoyu Tan</h1>
+    <p class="qt-role">Assistant Professor, Computer Science Department<br />New York University Shanghai</p>
+    <p class="qt-tagline">I lead the Data Intelligence and Reasoning Lab (DIRLab). We study how AI systems learn from structured data and reason with structure, in agents for the digital and the physical world.</p>
+    <div class="qt-links">
+      <a class="qt-primary" href="mailto:qiaoyu.tan@nyu.edu">qiaoyu.tan@nyu.edu</a>
+      <a href="https://scholar.google.com/citations?user=V9bOnV4AAAAJ&hl=en" target="_blank">Google Scholar</a>
+      <a href="https://github.com/qiaoyu-tan" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/qiaoyu-tan-7778a9149" target="_blank">LinkedIn</a>
+      <a href="people.html">DIRLab</a>
+    </div>
+  </div>
 </div>
 
-<div style="border-left: 4px solid #4B0082; padding-left: 15px;">
-  <p><strong>Other Positions</strong><br>
-  I am seeking highly motivated students, in terms of RA, internship, externship, or visiting students, and a Postdoc in Multimodal & Trustworthy AI.</p>
+<h2>Research</h2>
+<p>
+My research centers on Data Intelligence, aiming to develop accurate, generalizable, efficient, and trustworthy AI systems by bridging fundamental innovation with practical impact.
+Our team studies how AI systems can learn from complex structured data and use structured reasoning to understand, act, and ultimately predict how their environments change.
+Our recent emphasis is on agentic systems across digital and physical environments.
+</p>
+<div class="qt-cards">
+  <div class="qt-card">
+    <h3>Learning from Structured Data</h3>
+    <ul>
+      <li>Graph foundation models</li>
+      <li>Multimodal graph learning</li>
+      <li>Agentic graph learning</li>
+    </ul>
+  </div>
+  <div class="qt-card">
+    <h3>Structured Reasoning for the Digital World</h3>
+    <ul>
+      <li>Search and deep research agents</li>
+      <li>Web agents and GUI agents</li>
+      <li>Multi-agent systems</li>
+    </ul>
+  </div>
+  <div class="qt-card">
+    <h3>Structured Reasoning for the Physical World</h3>
+    <ul>
+      <li>Agentic robot learning</li>
+      <li>Agentic video generation</li>
+      <li>Video world models</li>
+    </ul>
+  </div>
+  <div class="qt-card">
+    <h3>Self-Improving and Trustworthy AI</h3>
+    <ul>
+      <li>Self-evolving agents</li>
+      <li>Automated AI research (AI for AI)</li>
+      <li>Robustness and safety of models and agents</li>
+    </ul>
+  </div>
+  <div class="qt-card qt-wide">
+    <span class="qt-stage">Applications</span>
+    <p style="margin:4px 0 0;">Healthcare, science, and web and social platforms.</p>
+  </div>
 </div>
 
-<p style="margin-top: 15px;"><i>Interested candidates: Please email your CV and transcripts.</i></p>
+<h2>Join the Lab</h2>
+<div class="qt-join">
+  <p><strong>PhD openings (Fall 2027).</strong> I am recruiting multiple fully funded PhD students through <a href="https://cs.nyu.edu/home/phd/admission.html" target="_blank">NYU Courant</a>, with interests in physical and multimodal AI, agentic systems, and trustworthy AI. See the <a href="https://qiaoyu-tan.github.io/openings.html">Openings</a> page.</p>
+  <p><strong>Other positions.</strong> I also welcome highly motivated research assistants, interns, externs and visiting students, and a postdoc in multimodal and trustworthy AI.</p>
+  <p><i>Interested candidates: please email your CV and transcripts.</i></p>
+</div>
 
-<!--
-<h2>🎓 PhD Openings for Fall 2027</h2>
-<p style="color: #800080;">I am recruiting multiple fully funded PhD students for Fall 2027 from NYU <a href="https://cs.nyu.edu/home/phd/admission.html" target="_blank">Courant</a> with expertise in generative AI (LLM, MLLM, Diffusion Model), Agent and Trustworthy AI. If interested, please feel free to email me with your CV and transcript. Learn more on the <a href="https://qiaoyu-tan.github.io/openings.html" target="_self" rel="noopener">Openings</a> page.</p>
-<p style="color: #800080;">I am looking for highly motivated students (RA, internship, externship, or visiting) and a Postdoc in Multimodal & Trustworthy AI. Interested candidates, please email me your CV and transcripts.</p>
--->
 <h2>Biography</h2>
 <p>
-Dr. Qiaoyu Tan is an Assistant Professor in the 
-<a href="https://cs.shanghai.nyu.edu/" target="_blank">Computer Science Department</a> at 
-<a href="https://shanghai.nyu.edu/" target="_blank">NYU Shanghai</a>, jointly affiliated with the 
-<a href="https://engineering.nyu.edu/academics/departments/computer-science-and-engineering/people" target="_blank">
-Tandon School of Engineering</a> at New York University. Before joining NYU Shanghai, he earned his Ph.D. from Texas A&M University under the supervision of 
-<a href="https://cs.rice.edu/~xh37/index.html" target="_blank">Prof. Xia Hu</a>, and received his B.Eng. from Southwest University, advised by 
+Dr. Qiaoyu Tan is an Assistant Professor in the
+<a href="https://cs.shanghai.nyu.edu/" target="_blank">Computer Science Department</a> at
+<a href="https://shanghai.nyu.edu/" target="_blank">NYU Shanghai</a>, jointly affiliated with the
+<a href="https://engineering.nyu.edu/academics/departments/computer-science-and-engineering/people" target="_blank">Tandon School of Engineering</a> at New York University.
+Before joining NYU Shanghai, he earned his Ph.D. from Texas A&amp;M University under the supervision of
+<a href="https://cs.rice.edu/~xh37/index.html" target="_blank">Prof. Xia Hu</a>, and received his B.Eng. from Southwest University, advised by
 <a href="https://faculty.sdu.edu.cn/yuguoxian/zh_CN/index.htm" target="_blank">Prof. Guoxian Yu</a>.
-His research focuses on LLMs, autonomous agents, multimodal intelligence, graph learning, knowledge graphs, and recommendation systems. 
-He has published over 40 peer-reviewed papers in top-tier venues such as ICML, NeurIPS, KDD, WWW, ACL, EMNLP, WSDM, CVPR, and IJCAI, accumulating over 2,600 citations. 
-He is among the Stanford World's Top 2% Scientists in 2025-2026 and received the Best Student Paper Finalist at AMIA 2023. He has successfully led several research projects as Principal Investigator and actively contributes to the academic community, serving as the Ph.D. Symposium Chair for CIKM 2025 
-and Program Chair for ICHI 2023. Before his current position, he worked as a research intern at Alibaba Damo Academy and Samsung Research America.
+His research focuses on learning from structured data and structured reasoning for agentic systems, spanning graph foundation models, multimodal graph learning, search and deep research agents, and trustworthy AI.
+He publishes in top-tier venues such as NeurIPS, ICML, ICLR, KDD, CVPR, ACL, EMNLP, WWW, and WSDM.
+He is among the Stanford World's Top 2% Scientists in 2025-2026 and received the Best Student Paper Finalist at AMIA 2023.
+He has led several research projects as Principal Investigator and actively contributes to the academic community, serving as Proceedings Chair for WSDM 2027, Ph.D. Symposium Chair for CIKM 2025, and Area Chair for ICLR and ICML.
+Before his current position, he worked as a research intern at Alibaba Damo Academy and Samsung Research America.
 </p>
 
-<h2>Research Interest</h2>
-<p>
-My research aims to develop accurate, universal, efficient, and trustworthy AI systems by bridging theoretical innovation with practical impact. 
-Our team focuses on advancing the frontiers of large language models, multimodal intelligence, structured reasoning, and agentic search, 
-with real-world applications spanning question answering, information retrieval, image generation, recommendation systems, bioinformatics, and healthcare.
-</p>
-<ul>
-  <li><p><strong>Large Language Models:</strong> Multimodal Understanding and Generation, Retrieval-Augmented Generation, Post-Training Optimization, Agentic Reasoning, and Autonomous Agents. </p></li>
-  <!-- <li><strong>Multimodal LLMs:</strong> Visual Understanding and Generation, Embodied Agents, and Graphical User Interface Interaction.</li> -->
-  <li><p><strong>Trustworthy Machine Learning:</strong> AI Safety, Adversarial Attacks, Defense Mechanisms, Responsible, and Interpretable AI Systems.</p></li>
-  <li><p><strong>Graph Machine Learning:</strong> Agentic Graph Learning, Graph Foundation Models, GraphRAG.</p></li>
+<h2>Selected Publications <span style="font-size:15px;font-weight:400;">(<a href="https://qiaoyu-tan.github.io/publication.html" target="_self">full list</a>)</span></h2>
+<div class="qt-pubgroup">Learning from Structured Data</div>
+<ul class="qt-pubs">
+  <li><span class="qt-venue">KDD 2026</span><a href="https://dl.acm.org/doi/10.1145/3770855.3818077" target="_blank">MLaGA: Multimodal Large Language and Graph Assistant</a></li>
+  <li><span class="qt-venue">CVPR 2026</span><a href="https://cvpr.thecvf.com/virtual/2026/poster/40048" target="_blank">Mario: Multimodal Graph Reasoning with Large Language Models</a></li>
+  <li><span class="qt-venue">CVPR 2026</span><a href="https://cvpr.thecvf.com/virtual/2026/poster/37657" target="_blank">GraphVLM: Benchmarking Vision Language Models for Multimodal Graph Learning</a></li>
+  <li><span class="qt-venue">ACL 2026</span><a href="https://aclanthology.org/2026.acl-long.1161/" target="_blank">AgentGL: Towards Agentic Graph Learning with LLMs via Reinforcement Learning</a></li>
+  <li><span class="qt-venue">WSDM 2025</span><a href="https://dl.acm.org/doi/10.1145/3701551.3703586" target="_blank">UniGLM: Training One Unified Language Model for Text-Attributed Graphs</a></li>
+  <li><span class="qt-venue">NAACL 2025</span><a href="https://aclanthology.org/2025.findings-naacl.131/" target="_blank">GraphICL: Unlocking Graph Learning Potential in LLMs through Structured Prompt Design</a></li>
+  <li><span class="qt-venue">KDD 2024</span><a href="https://dl.acm.org/doi/10.1145/3637528.3672035" target="_blank">GAugLLM: Improving Graph Contrastive Learning for Text-Attributed Graphs with Large Language Models</a></li>
+  <li><span class="qt-venue">arXiv 2024</span><a href="https://arxiv.org/abs/2406.12950" target="_blank">MolecularGPT: Open Large Language Model for Few-Shot Molecular Property Prediction</a></li>
+</ul>
+<div class="qt-pubgroup">Structured Reasoning for Agents</div>
+<ul class="qt-pubs">
+  <li><span class="qt-venue">NeurIPS 2026</span><a href="https://neurips.cc/virtual/2026/poster/150664" target="_blank">DAGent: Evaluate-then-Grow Planning for Deep Research Agents</a></li>
+  <li><span class="qt-venue">EMNLP 2026</span><a href="https://aclanthology.org/2026.emnlp-main.2218/" target="_blank">GraphRAG-Router: Learning Cost-Efficient Routing over GraphRAGs and LLMs with Reinforcement Learning</a></li>
+  <li><span class="qt-venue">arXiv 2026</span><a href="https://arxiv.org/abs/2610.12932" target="_blank">SEEDS: Preview-Guided Evidence Admission for Search Agents</a></li>
+  <li><span class="qt-venue">arXiv 2026</span><a href="https://arxiv.org/abs/2609.39912" target="_blank">TRACE: Trajectory Selection for Parallel Scaling of Search Agents</a></li>
+  <li><span class="qt-venue">arXiv 2026</span><a href="https://arxiv.org/abs/2610.24717" target="_blank">DiffuPlan: Editable Planning State for Diffusion Language Model Agents</a></li>
+  <li><span class="qt-venue">arXiv 2026</span><a href="https://arxiv.org/abs/2609.39777" target="_blank">GraphMAS: A Systematic Benchmark of Multi-Agent Coordination for Graph Learning</a></li>
+</ul>
+<div class="qt-pubgroup">Self-Improving and Trustworthy AI</div>
+<ul class="qt-pubs">
+  <li><span class="qt-venue">arXiv 2026</span><a href="https://arxiv.org/abs/2609.36746" target="_blank">EASE: Behavior-Adaptive Skill Curation for Self-Evolving Agents</a></li>
+  <li><span class="qt-venue">EMNLP 2026</span><a href="https://aclanthology.org/2026.findings-emnlp.2081/" target="_blank">SinoGlyphBench: A Diagnostic Benchmark for Chinese Glyph-Level Obfuscation in Language-Model Moderation</a></li>
+  <li><span class="qt-venue">EMNLP 2026</span><a href="https://aclanthology.org/2026.findings-emnlp.2235/" target="_blank">ChronoClinQA: A Longitudinal Multi-Admission Benchmark for Clinical Reasoning over Electronic Health Records</a></li>
+  <li><span class="qt-venue">KDD 2025</span><a href="https://dl.acm.org/doi/10.1145/3711896.3737429" target="_blank">TrustGLM: Evaluating the Robustness of GraphLLMs Against Prompt, Text, and Structure Attacks</a></li>
 </ul>
 
-<h2>Research Highlights (<a href="https://qiaoyu-tan.github.io/publication.html" target="_self">Full List</a>)</h2>
-<ul>
-<li><p><b>Agentic Graph Learning</b>, GraphSearch: Agentic Search-Augmented Reasoning for Zero-Shot Graph Learning (arXiv'26) <a href="https://arxiv.org/pdf/2601.08621" target="_blank" style="text-decoration: underline;">[link]</a>. </p></li>
-<li><p><b>Robust LLMs</b>, TrustGLM: Evaluating the Robustness of GraphLLMs Against Prompt, Text, and Structure Attacks (KDD'25) <a href="https://arxiv.org/pdf/2506.11844" target="_blank" style="text-decoration: underline;">[link]</a>. </p></li>
-<li><p><b>Graph LLMs</b>, GraphICL: Unlocking Graph Learning Potential in LLMs through Structured Prompt Design (NAACL’25) <a href="https://aclanthology.org/2025.findings-naacl.131.pdf" target="_blank" style="text-decoration: underline;">[link]</a>. </p></li>
-<li><p><b>Interpretable Multimodal Generation</b>, Concept-Centric Token Interpretation for Vector-Quantized Generative Models (ICML’25) <a href="https://openreview.net/forum?id=sw7ML1IOkk" target="_blank" style="text-decoration: underline;">[link]</a>. </p></li>
-<li><p><b>Graph Foundation Models</b>, UniGLM: Training One Unified Language Model for Text-Attributed Graphs (WSDM’25) <a href="https://arxiv.org/abs/2406.12052" target="_blank" style="text-decoration: underline;">[link]</a>. </p></li>
-<li><p><b>Graph LLMs</b>, GAugLLM: Improving Graph Contrastive Learning for Text-attributed Graphs with Large Language Models (KDD’24) <a href="https://arxiv.org/abs/2406.11945" target="_blank" style="text-decoration: underline;">[link]</a>. </p></li>
-<li><p><b>LLM RAG</b>, Retrieval-enhanced Knowledge Editing in Language Models for Multi-Hop Question Answering (CIKM’24) <a href="https://arxiv.org/abs/2403.19631" target="_blank" style="text-decoration: underline;">[link]</a>. </p></li>
-<li><p><b>Medical LLMs</b>, Reasoning Like a Doctor: Improving Medical Dialogue Systems via Diagnostic Reasoning Process Alignment (ACL’24) <a href="https://arxiv.org/abs/2406.13934" target="_blank" style="text-decoration: underline;">[link]</a>. </p></li>
-<li><p><b>Molecular LLMs</b>, MolecularGPT: Open Large Language Model (LLM) for Few-Shot Molecular Property Prediction (arXiv’24) <a href="https://arxiv.org/pdf/2406.12950" target="_blank" style="text-decoration: underline;">[link]</a>. </p></li>
-<li><p><b>Graph Pre-Training</b>, S2GAE: Self-Supervised Graph Autoencoders Are Generalizable Learners with Graph Masking (WSDM’23) <a href="https://dl.acm.org/doi/abs/10.1145/3539597.3570404" target="_blank" style="text-decoration: underline;">[link]</a>. </p></li>
-</ul>
-<h2>Call for Paper</h2>
-<ul>
-<li><p>PhD Symposium @CIKM’2025 <a href="https://cikm2025.org/calls/phd-symposium" target="_blank" style="text-decoration: underline;">[Website]</a> (4 July 2025). </p></li>
-<li><p>Data-Centric AI Workshop – DCAI @WWW’2024 <a href="https://dcai-workshop.github.io/" target="_blank" style="text-decoration: underline;">[Website]</a> (10 February 2024). </p></li>
-</ul>	
 <h2>News</h2>
-<ul>
+<ul class="qt-news">
   <li><p>[2026.10] I will serve as the AC of ICML'27.</p></li>
   <li><p>[2026.09] One paper accepted by NeurIPS'26. Congrats to all students and collaborators! </p></li>
   <li><p>[2026.08] Five papers accepted by EMNLP'26 (3 main + 2 findings). Congrats to all students and collaborators! </p></li>
@@ -144,6 +216,10 @@ with real-world applications spanning question answering, information retrieval,
   <li><p>[2026.05] I will serve as the SPC of AAAI'27 & WSDM'27 and AC of ICLR'27.</p></li>
   <li><p>[2026.04] Four PhD students (Zhen Xiong, Hanwen Liu, Han Yan and Luoyao Chen) are welcomed to join us!</p></li>
   <li><p>[2026.04] One paper accepted by ACL'26 main.</p></li>
+</ul>
+<details class="qt-more">
+<summary>Earlier news</summary>
+<ul class="qt-news">
   <li><p>[2026.02] Two papers accepted by CVPR'26.</p></li>
   <li><p>[2026.01] One paper accepted by ICLR'26.</p></li>
   <li><p>[2025.11] Two papers accepted by AAAI'26 (Oral).</p></li>
@@ -197,14 +273,23 @@ with real-world applications spanning question answering, information retrieval,
   <li><p>[2020.10] One paper accepted by AAAI'21.</p></li>
   <li><p>[2020.03] I will join Alibaba Group as Research Intern, supervised by <a href="https://sites.google.com/site/hystatistics/" target="_blank">Dr. Hongxia Yang</a>.</p></li>
   <li><p>[2020.01] One paper accepted by WWW'20.</p></li>
-  <li><p>[...]</p></li>
 </ul>
+</details>
+
+<h2>Calls for Papers</h2>
+<details class="qt-more">
+<summary>Past calls</summary>
+<ul class="qt-news">
+  <li><p>PhD Symposium @CIKM'2025 <a href="https://cikm2025.org/calls/phd-symposium" target="_blank">[Website]</a> (4 July 2025).</p></li>
+  <li><p>Data-Centric AI Workshop (DCAI) @WWW'2024 <a href="https://dcai-workshop.github.io/" target="_blank">[Website]</a> (10 February 2024).</p></li>
+</ul>
+</details>
 
 </div> <!-- <div id="layout-content"> -->
 <div id="footer-container">
 <div id="footer">
 <div id="footer-text">
-Last edited  on July 1<sup>st</sup> 2020  12:34PM (Time Zone: PDT). </br>
+Last updated December 2026. </br>
 Powered by <a href="https://github.com/szl2/jemdoc-new-design" target="blank">jemdoc + new design</a>.
 </div> <!-- <div id="footer-text"> -->
 </div> <!-- <div id="footer"> -->
