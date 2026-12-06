@@ -25,17 +25,16 @@ MathJax.Hub.Config({
 #layout-content p{text-align:left;}
 #layout-content h2{margin-top:1.4em;}
 .qt-hero{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-bottom:18px;}
-.qt-hero img{width:176px;height:176px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 14px rgba(36,41,46,.18);}
-.qt-hero-text{flex:1;min-width:260px;}
+.qt-hero img{flex-shrink:0;width:176px;height:176px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 14px rgba(36,41,46,.18);}
+.qt-hero-text{flex:1 1 260px;min-width:0;}
 .qt-hero-text h1{border:0;margin:0;padding:0;font-size:34px;font-weight:600;color:var(--qt-ink);}
 .qt-role{margin:6px 0 0;color:var(--qt-muted);font-size:16px;line-height:1.5;}
 .qt-tagline{margin:12px 0 0;font-size:17px;line-height:1.5;color:var(--qt-ink);}
 .qt-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
-.qt-links a{display:inline-block;padding:6px 14px;border:1px solid var(--qt-line);border-radius:999px;font-size:14px;color:var(--qt-ink);background:#fff;}
+.qt-links a{display:inline-block;padding:6px 14px;border:1px solid var(--qt-line);border-radius:999px;font-size:14px;color:var(--qt-ink);background:#fff;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;text-decoration:none;}
 .qt-links a:hover{border-color:var(--qt-accent);color:var(--qt-accent);}
-.qt-links a.qt-primary{background:var(--qt-accent);border-color:var(--qt-accent);color:#fff;}
-.qt-links a.qt-primary:hover{opacity:.88;color:#fff;}
-.qt-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:16px 0 4px;}
+.qt-links a:focus-visible, details.qt-more summary:focus-visible{outline:2px solid var(--qt-accent);outline-offset:3px;}
+.qt-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 4px;}
 .qt-card{border:1px solid var(--qt-line);border-top:3px solid var(--qt-accent);border-radius:8px;padding:14px 16px 12px;background:#fff;}
 .qt-card h3{margin:0 0 2px;font-size:17px;font-weight:600;color:var(--qt-ink);}
 .qt-card .qt-stage{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--qt-muted);}
@@ -48,8 +47,9 @@ MathJax.Hub.Config({
 .qt-pubgroup{margin:18px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--qt-accent);font-weight:600;}
 ul.qt-pubs{list-style:none;margin:0;padding:0;}
 ul.qt-pubs li{display:flex;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--qt-line);font-size:16px;line-height:1.45;}
+ul.qt-pubs li > a{min-width:0;overflow-wrap:anywhere;}
 ul.qt-pubs li:last-child{border-bottom:0;}
-.qt-venue{flex:0 0 96px;padding:1px 8px;border-radius:4px;background:var(--qt-soft);border:1px solid var(--qt-line);font-size:12.5px;color:var(--qt-muted);text-align:center;white-space:nowrap;}
+.qt-venue{box-sizing:border-box;flex:0 0 112px;padding:1px 8px;border-radius:4px;background:var(--qt-soft);border:1px solid var(--qt-line);font-size:12.5px;color:var(--qt-muted);text-align:center;white-space:nowrap;}
 ul.qt-news{list-style:none;margin:0;padding:0;}
 ul.qt-news li p{margin:0;padding:6px 0;border-bottom:1px solid var(--qt-line);font-size:15.5px;}
 details.qt-more{margin-top:10px;}
@@ -57,9 +57,13 @@ details.qt-more summary{cursor:pointer;color:#0366d6;font-size:15px;padding:6px 
 @media (max-width:700px){
   .qt-hero{justify-content:center;text-align:center;}
   .qt-hero-text{min-width:0;flex-basis:100%;}
+  #layout-content .qt-hero-text p{text-align:center;}
+  .qt-hero img{width:144px;height:144px;}
+  .qt-hero-text h1{font-size:30px;}
   .qt-links{justify-content:center;}
-    .qt-cards{grid-template-columns:1fr;}
-  .qt-venue{flex-basis:84px;}
+  .qt-cards{grid-template-columns:minmax(0,1fr);}
+  .qt-venue{flex-basis:96px;padding:1px 4px;}
+  ul.qt-pubs li{gap:8px;font-size:15px;}
 }
 </style>
 </head>
@@ -100,7 +104,7 @@ details.qt-more summary{cursor:pointer;color:#0366d6;font-size:15px;padding:6px 
     <p class="qt-role">Assistant Professor, Computer Science Department<br />New York University Shanghai</p>
     <p class="qt-tagline">I lead the Data Intelligence and Reasoning Lab (DIRLab). We study how AI systems learn from structured data and reason with structure, in agents for the digital and the physical world.</p>
     <div class="qt-links">
-      <a class="qt-primary" href="mailto:qiaoyu.tan@nyu.edu">qiaoyu.tan@nyu.edu</a>
+      <a href="mailto:qiaoyu.tan@nyu.edu">qiaoyu.tan@nyu.edu</a>
       <a href="https://scholar.google.com/citations?user=V9bOnV4AAAAJ&hl=en" target="_blank">Google Scholar</a>
       <a href="https://github.com/qiaoyu-tan" target="_blank">GitHub</a>
       <a href="https://www.linkedin.com/in/qiaoyu-tan-7778a9149" target="_blank">LinkedIn</a>
@@ -180,19 +184,19 @@ Before his current position, he worked as a research intern at Alibaba Damo Acad
 <h2>Selected Publications <span style="font-size:15px;font-weight:400;">(<a href="https://qiaoyu-tan.github.io/publication.html" target="_self">full list</a>)</span></h2>
 <div class="qt-pubgroup">Learning from Structured Data</div>
 <ul class="qt-pubs">
-  <li><span class="qt-venue">KDD 2026</span><a href="https://dl.acm.org/doi/10.1145/3770855.3818077" target="_blank">MLaGA: Multimodal Large Language and Graph Assistant</a></li>
-  <li><span class="qt-venue">CVPR 2026</span><a href="https://cvpr.thecvf.com/virtual/2026/poster/40048" target="_blank">Mario: Multimodal Graph Reasoning with Large Language Models</a></li>
-  <li><span class="qt-venue">CVPR 2026</span><a href="https://cvpr.thecvf.com/virtual/2026/poster/37657" target="_blank">GraphVLM: Benchmarking Vision Language Models for Multimodal Graph Learning</a></li>
-  <li><span class="qt-venue">ACL 2026</span><a href="https://aclanthology.org/2026.acl-long.1161/" target="_blank">AgentGL: Towards Agentic Graph Learning with LLMs via Reinforcement Learning</a></li>
-  <li><span class="qt-venue">WSDM 2025</span><a href="https://dl.acm.org/doi/10.1145/3701551.3703586" target="_blank">UniGLM: Training One Unified Language Model for Text-Attributed Graphs</a></li>
-  <li><span class="qt-venue">NAACL 2025</span><a href="https://aclanthology.org/2025.findings-naacl.131/" target="_blank">GraphICL: Unlocking Graph Learning Potential in LLMs through Structured Prompt Design</a></li>
-  <li><span class="qt-venue">KDD 2024</span><a href="https://dl.acm.org/doi/10.1145/3637528.3672035" target="_blank">GAugLLM: Improving Graph Contrastive Learning for Text-Attributed Graphs with Large Language Models</a></li>
+  <li><span class="qt-venue">KDD 2026</span><a href="https://arxiv.org/abs/2506.02568" target="_blank">MLaGA: Multimodal Large Language and Graph Assistant</a></li>
+  <li><span class="qt-venue">CVPR 2026</span><a href="https://arxiv.org/abs/2603.05181" target="_blank">Mario: Multimodal Graph Reasoning with Large Language Models</a></li>
+  <li><span class="qt-venue">CVPR 2026</span><a href="https://arxiv.org/abs/2603.13370" target="_blank">GraphVLM: Benchmarking Vision Language Models for Multimodal Graph Learning</a></li>
+  <li><span class="qt-venue">ACL 2026</span><a href="https://arxiv.org/abs/2604.05846" target="_blank">AgentGL: Towards Agentic Graph Learning with LLMs via Reinforcement Learning</a></li>
+  <li><span class="qt-venue">WSDM 2025</span><a href="https://arxiv.org/abs/2406.12052" target="_blank">UniGLM: Training One Unified Language Model for Text-Attributed Graphs</a></li>
+  <li><span class="qt-venue">NAACL 2025</span><a href="https://arxiv.org/abs/2501.15755" target="_blank">GraphICL: Unlocking Graph Learning Potential in LLMs through Structured Prompt Design</a></li>
+  <li><span class="qt-venue">KDD 2024</span><a href="https://arxiv.org/abs/2406.11945" target="_blank">GAugLLM: Improving Graph Contrastive Learning for Text-Attributed Graphs with Large Language Models</a></li>
   <li><span class="qt-venue">arXiv 2024</span><a href="https://arxiv.org/abs/2406.12950" target="_blank">MolecularGPT: Open Large Language Model for Few-Shot Molecular Property Prediction</a></li>
 </ul>
 <div class="qt-pubgroup">Structured Reasoning for Agents</div>
 <ul class="qt-pubs">
-  <li><span class="qt-venue">NeurIPS 2026</span><a href="https://neurips.cc/virtual/2026/poster/150664" target="_blank">DAGent: Evaluate-then-Grow Planning for Deep Research Agents</a></li>
-  <li><span class="qt-venue">EMNLP 2026</span><a href="https://aclanthology.org/2026.emnlp-main.2218/" target="_blank">GraphRAG-Router: Learning Cost-Efficient Routing over GraphRAGs and LLMs with Reinforcement Learning</a></li>
+  <li><span class="qt-venue">NeurIPS 2026</span><a href="https://arxiv.org/abs/2609.39154" target="_blank">DAGent: Evaluate-then-Grow Planning for Deep Research Agents</a></li>
+  <li><span class="qt-venue">EMNLP 2026</span><a href="https://arxiv.org/abs/2604.16401" target="_blank">GraphRAG-Router: Learning Cost-Efficient Routing over GraphRAGs and LLMs with Reinforcement Learning</a></li>
   <li><span class="qt-venue">arXiv 2026</span><a href="https://arxiv.org/abs/2610.12932" target="_blank">SEEDS: Preview-Guided Evidence Admission for Search Agents</a></li>
   <li><span class="qt-venue">arXiv 2026</span><a href="https://arxiv.org/abs/2609.39912" target="_blank">TRACE: Trajectory Selection for Parallel Scaling of Search Agents</a></li>
   <li><span class="qt-venue">arXiv 2026</span><a href="https://arxiv.org/abs/2610.24717" target="_blank">DiffuPlan: Editable Planning State for Diffusion Language Model Agents</a></li>
@@ -201,9 +205,9 @@ Before his current position, he worked as a research intern at Alibaba Damo Acad
 <div class="qt-pubgroup">Self-Improving and Trustworthy AI</div>
 <ul class="qt-pubs">
   <li><span class="qt-venue">arXiv 2026</span><a href="https://arxiv.org/abs/2609.36746" target="_blank">EASE: Behavior-Adaptive Skill Curation for Self-Evolving Agents</a></li>
-  <li><span class="qt-venue">EMNLP 2026</span><a href="https://aclanthology.org/2026.findings-emnlp.2081/" target="_blank">SinoGlyphBench: A Diagnostic Benchmark for Chinese Glyph-Level Obfuscation in Language-Model Moderation</a></li>
+  <li><span class="qt-venue">EMNLP 2026</span><a href="https://arxiv.org/abs/2609.05843" target="_blank">SinoGlyphBench: A Diagnostic Benchmark for Chinese Glyph-Level Obfuscation in Language-Model Moderation</a></li>
   <li><span class="qt-venue">EMNLP 2026</span><a href="https://aclanthology.org/2026.findings-emnlp.2235/" target="_blank">ChronoClinQA: A Longitudinal Multi-Admission Benchmark for Clinical Reasoning over Electronic Health Records</a></li>
-  <li><span class="qt-venue">KDD 2025</span><a href="https://dl.acm.org/doi/10.1145/3711896.3737429" target="_blank">TrustGLM: Evaluating the Robustness of GraphLLMs Against Prompt, Text, and Structure Attacks</a></li>
+  <li><span class="qt-venue">KDD 2025</span><a href="https://arxiv.org/abs/2506.11844" target="_blank">TrustGLM: Evaluating the Robustness of GraphLLMs Against Prompt, Text, and Structure Attacks</a></li>
 </ul>
 
 <h2>News</h2>
@@ -216,12 +220,12 @@ Before his current position, he worked as a research intern at Alibaba Damo Acad
   <li><p>[2026.05] I will serve as the SPC of AAAI'27 & WSDM'27 and AC of ICLR'27.</p></li>
   <li><p>[2026.04] Four PhD students (Zhen Xiong, Hanwen Liu, Han Yan and Luoyao Chen) are welcomed to join us!</p></li>
   <li><p>[2026.04] One paper accepted by ACL'26 main.</p></li>
-</ul>
-<details class="qt-more">
-<summary>Earlier news</summary>
-<ul class="qt-news">
   <li><p>[2026.02] Two papers accepted by CVPR'26.</p></li>
   <li><p>[2026.01] One paper accepted by ICLR'26.</p></li>
+</ul>
+<details class="qt-more">
+<summary>2025</summary>
+<ul class="qt-news">
   <li><p>[2025.11] Two papers accepted by AAAI'26 (Oral).</p></li>
   <li><p>[2025.09] Two papers accepted by NeurIPS'25.</p></li>
   <li><p>[2025.08] One paper accepted by EMNLP'25.</p></li>
@@ -232,6 +236,11 @@ Before his current position, he worked as a research intern at Alibaba Damo Acad
   <li><p>[2025.05] Two papers accepted by ICML'25.</p></li>
   <li><p>[2025.03] I will serve as the PhD Symposium Chair @ CIKM'25. <a href="https://cikm2025.org/calls/09.html?sMenu=09" target="_blank">Welcome to submit your proposal</a></p></li>
   <li><p>[2025.02] One paper accepted by CVPR'25.</p></li>
+</ul>
+</details>
+<details class="qt-more">
+<summary>2024</summary>
+<ul class="qt-news">
   <li><p>[2024.11] One paper accepted by KDD'25 (August Cycle).</p></li>
   <li><p>[2024.10] One paper accepted by WSDM'25.</p></li>
   <li><p>[2024.09] One paper accepted by NeurIPS'24.</p></li>
@@ -243,6 +252,11 @@ Before his current position, he worked as a research intern at Alibaba Damo Acad
   <li><p>[2024.05] One paper accepted by TIST'24.</p></li>
   <li><p>[2024.04] One paper accepted by TKDE'24.</p></li>
   <li><p>[2024.04] One tutorial (RS in the era of LLMs) got accepted by IJCAI'24.</p></li>
+</ul>
+</details>
+<details class="qt-more">
+<summary>2023</summary>
+<ul class="qt-news">
   <li><p>[2023.10] Our research in liver transplantation received recognition as a Best Student Paper Finalist at AMIA'23.</p></li>
   <li><p>[2023.09] One paper accepted by NeurIPS'23 (Benchmark track).</p></li>
   <li><p>[2023.09] An invited talk at GPC & ICPCSEE'23 at Harbin, China.</p></li>
@@ -257,10 +271,15 @@ Before his current position, he worked as a research intern at Alibaba Damo Acad
   <li><p>[2023.06] I successfully passed my dissertation defense.</p></li>
   <li><p>[2023.05] I will serve as the PC member of NeurIPS'23.</p></li>
   <li><p>[2023.05] I am an Assistant Professor in <a href="https://shanghai.nyu.edu/academics/majors/computer-science" target="_blank">Computer Science</a> at NYU Shanghai starting Fall 2023.</p></li>
+  <li><p>[2023.05] I will serve as the Web Chair of ICHI'23.</p></li>
   <li><p>[2023.04] I will serve as the PC member of CIKM'23.</p></li>
   <li><p>[2023.03] One paper accepted by PAKDD'23.</p></li>
   <li><p>[2023.01] One paper accepted by WWW'23.</p></li>
-  <li><p>[2023.05] I will serve as the Web Chair of ICHI'23.</p></li>
+</ul>
+</details>
+<details class="qt-more">
+<summary>Earlier news</summary>
+<ul class="qt-news">
   <li><p>[2022.10] Three papers accepted by WSDM'23.</p></li>
   <li><p>[2022.09] One paper accepted by NeurIPS'22.</p></li>
   <li><p>[2022.08] One paper accepted by CIKM'22.</p></li>
@@ -277,13 +296,10 @@ Before his current position, he worked as a research intern at Alibaba Damo Acad
 </details>
 
 <h2>Calls for Papers</h2>
-<details class="qt-more">
-<summary>Past calls</summary>
 <ul class="qt-news">
   <li><p>PhD Symposium @CIKM'2025 <a href="https://cikm2025.org/calls/phd-symposium" target="_blank">[Website]</a> (4 July 2025).</p></li>
   <li><p>Data-Centric AI Workshop (DCAI) @WWW'2024 <a href="https://dcai-workshop.github.io/" target="_blank">[Website]</a> (10 February 2024).</p></li>
 </ul>
-</details>
 
 </div> <!-- <div id="layout-content"> -->
 <div id="footer-container">
